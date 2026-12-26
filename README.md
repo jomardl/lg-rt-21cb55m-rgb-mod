@@ -183,3 +183,11 @@ A recap was done at the same time. Notes that differ from the manual:
 - Many positions use different values from the manual's parts list (for example C415 and C419 are 470 µF 25 V, not 1000 µF). **Replace like for like from the part you remove**, not from the manual.
 - After the recap the set showed a dark, slow-to-appear, soft picture. Refitting the original C831, C833 and C830 cured it, with no visible joint or polarity fault, which suggests a faulty new part or a marginal joint.
 - The neck board caps C901 and C904 (4.7 µF 250 V) are on the 185 V video supply. C904 has neither lead on ground: positive to IC901 pin 6, negative to D904 and G1. Follow the board marking.
+
+---
+
+## Licence
+
+This documentation is licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt it, including commercially, as long as you give credit and link back to this repository. See [LICENSE](LICENSE) for the full text.
+
+© 2026 jomardl
