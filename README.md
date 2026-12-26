@@ -136,6 +136,36 @@ The 0.1 µF parts used were Y5V ceramics. They work as coupling caps; X7R or fil
 
 ---
 
+## First attempt: the SCART route
+
+The first version tried to complete LG's own SCART front end, as used on the SCART models of this chassis, and feed it from RCA sockets wired to the R, G and B pads of the JK202 footprint. It got a long way before being abandoned.
+
+**What was built**
+
+| Stage | Parts fitted | Result |
+|---|---|---|
+| Input filter, per channel | 10 µH inductors L204, L206, L207; 75 Ω terminations R204, R205, R213; 470 pF filters C206, C204, C203 | Fitted and checked by continuity |
+| Link array (three rows of three holes) | One long link per row, in place of J204 + R218, J203 + R217, J202 + J201 | Fitted. On this artwork the rows are in series in the RGB path, not the DVD route the schematic shows (confirmed by continuity from J204 to L204) |
+| Links to the IC | J541, J542, J543 | Fitted |
+| IC coupling caps | C515, C516, C518 (0.1 µF) | Fitted, and kept in the final design |
+| Fast blank | J544 and R505, switch wire on the IC side of the R219 position | Did not work, see below |
+
+**Board differences found along the way:** no C224 to C226 coupling caps and no J205, J220, J222 links (the IC caps do the coupling instead); R213 is a bare position, easily confused with the fitted C214 beside it; and the green channel's L206, R205 and C204 were missed at first because their outlines sit in a tight stack.
+
+**How far it got**
+
+1. **Continuity was good** from each socket, through the filter and link array, to the near pad of its IC cap.
+2. **Fast blank via R219 failed.** Neither R219 hole rang through to R505 (one pad also lifted during desoldering), so the switch wire was moved directly onto R505. J544 was then left out.
+3. **Pin 78 was found shorted to ground.** Tracing it led to the **R526 position, fitted with a wire link**. Replacing it with 1.2 kΩ made blanking work: the screen switched to the RGB inputs, but stayed black.
+4. **Injection testing** showed the chip was fine. Composite video injected at a cap's socket-side pad gave a picture (sharper than composite, tinted that channel's colour). The same signal injected at the link array or at the JK202 pads gave nothing. So the signal was being lost between the link array and the IC caps, despite good continuity.
+5. At that point the front end was bypassed: sockets wired straight to the IC caps, with 75 Ω at each socket. That worked immediately.
+
+**Loose end.** The cause of the lost signal was never pinned down, and the evidence conflicts. Later, the sockets read about 37 Ω to ground, meaning the old front end's 75 Ω resistors were still connected to the IC caps through J541 to J543. So there was a DC path from cap to front end, yet a signal injected on the front end side never showed. Removing J541 to J543 isolated the old front end and restored full brightness. If you want to finish the SCART route properly, that stretch (link array to J541 to J543 to the caps) is where to look, ideally with a scope.
+
+**Takeaways:** the R526 link and R505 are needed either way; the filter network, link array and J544 are not. The parts are still on the author's board, now disconnected.
+
+---
+
 ## Lessons from the build
 
 - **Do not trust the manual for this board.** Verify each position by continuity, and prove the signal path with the injection test before soldering the full design. The first version of this mod rebuilt LG's whole SCART front end (inductors, 75 Ω resistors, 470 pF filters, link array) and the signal never reached the chip through it. Direct wiring to the IC caps is simpler and works.
