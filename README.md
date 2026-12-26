@@ -188,6 +188,6 @@ A recap was done at the same time. Notes that differ from the manual:
 
 ## Licence
 
-This documentation is licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt it, including commercially, as long as you give credit and link back to this repository. See [LICENSE](LICENSE) for the full text.
+Written by **Joe de Lange**.
 
-© 2026 jomardl
+No copyright: this documentation is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). You can copy, modify and use it for any purpose, including commercially, without asking and without credit. See [LICENSE](LICENSE) for the full text.
