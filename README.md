@@ -162,7 +162,7 @@ The first version tried to complete LG's own SCART front end, as used on the SCA
 
 **Loose end.** The cause of the lost signal was never pinned down, and the evidence conflicts. Later, the sockets read about 37 Ω to ground, meaning the old front end's 75 Ω resistors were still connected to the IC caps through J541 to J543. So there was a DC path from cap to front end, yet a signal injected on the front end side never showed. Removing J541 to J543 isolated the old front end and restored full brightness. If you want to finish the SCART route properly, that stretch (link array to J541 to J543 to the caps) is where to look, ideally with a scope.
 
-**Takeaways:** the R526 link and R505 are needed either way; the filter network, link array and J544 are not. The parts are still on the author's board, now disconnected.
+**Takeaways:** the SCART route is a perfectly valid way to do this mod **on a board that matches the MC-049B manual** (for example the RT-21FB55 series it was written for): the front end is LG's own design, and on a matching board you only need to populate it. It failed here because this RT-21CB55M's artwork differs from the manual in too many places. Compare your board against the layout drawing first: if it matches, the SCART route is the neater build; if it doesn't, wire direct as described above. Either way the R526 link must be replaced and R505 fitted. The parts from the first attempt are still on the author's board, now disconnected.
 
 ---
 
